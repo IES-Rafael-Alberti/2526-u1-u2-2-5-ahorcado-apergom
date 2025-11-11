@@ -1,3 +1,5 @@
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/8lAzcOMh)
+[![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=21506706&assignment_repo_type=AssignmentRepo)
 # Práctica: El Juego del Ahorcado
 
 ## Descripción
@@ -108,7 +110,7 @@ Introduce una letra: A
 ¡Letra incorrecta!
 
 Intentos restantes: 4
-Palabra: _ _ _ _ _ _
+Palabra: _ _ _ _ _
 Letras usadas: ['A']
 
 Introduce una letra: P
@@ -148,3 +150,37 @@ Profesor: revilofe
 
 ## Licencia
 Material educativo para uso académico
+
+---
+
+## Cambios en la documentación y depuración (anotaciones del autor / alumno)
+
+Fecha del cambio: 2025-11-11
+
+Resumen de cambios de documentación
+- Se ha cambiado el estilo de los docstrings internos del código (antes estilo Google) a un estilo más cercano a NumPy/reST en español para mejorar la consistencia y legibilidad de la documentación dentro del código.
+- Las funciones documentadas incluyen: limpiar_pantalla, solicitar_palabra, solicitar_letra, mostrar_estado, actualizar_palabra_oculta, jugar y main.
+- Nota: Estos cambios son solamente de documentación y mensajes; la lógica principal del juego no fue modificada.
+
+Depuración / Demostración paso a paso mostrada en las capturas (Imagen 1 e Imagen 2)
+- Propósito de las capturas:
+  - Las imágenes adjuntas no muestran un fallo; muestran sesiones de depuración interactivas o capturas del editor/debugger diseñadas para enseñar o inspeccionar el estado del programa paso a paso.
+  - El objetivo es documentar y explicar cómo se observa el flujo de ejecución y los valores de variables en cada paso, útil para aprendizaje y revisión de código.
+
+- Qué muestran las imágenes (resumen):
+  - Imagen 1: Fragmento de la función solicitar_letra() en el editor con resaltado de la línea actual y la variable local `letra = 'A'`. En la parte inferior se ve la salida de la consola con el prompt "Jugador 2: ¡Adivina la palabra!" y el estado inicial (intentos, palabra oculta, letras usadas).
+
+    ![Imagen 1](assets/Captura%20de%20pantalla%202025-11-11%20191010.png)
+
+  - Imagen 2: Vista del bucle principal donde se aprecia:
+    - la condición del while (intentos > 0 and not juego_terminado),
+    - valores inspeccionados (por ejemplo: juego_terminado = False; palabra_oculta = '_____'; intentos = 5),
+    - la llamada a solicitar_letra(letras_usadas) y posterior evaluación if letra in palabra con `letra = 'A'` y `palabra = 'ALVARO'`.
+  - En ambas capturas se usa el depurador/editor para mostrar el contexto de ejecución y los valores actuales de variables; esto facilita explicar la lógica en clase o documentar el comportamiento esperado.
+
+    ![Imagen 2](assets/Captura%20de%20pantalla%202025-11-11%20191028.png)
+
+- Por qué es útil esta forma de depuración:
+  - Permite ver en tiempo real qué valor tienen las variables claves (palabra, palabra_oculta, letras_usadas, intentos) justo antes y después de ejecutar una instrucción.
+  - Ayuda a verificar el flujo lógico (por ejemplo, que la comprobación if letra in palabra se evalúa correctamente y que actualizar_palabra_oculta revela las letras esperadas).
+  - Es ideal para material didáctico: los alumnos pueden seguir el "paso a paso" visualmente y comprender por qué el programa hace lo que hace.
